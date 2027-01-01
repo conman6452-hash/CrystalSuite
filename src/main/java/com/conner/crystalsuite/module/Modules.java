@@ -76,11 +76,11 @@ public final class Modules {
         if (!state.isOf(Blocks.OBSIDIAN) && !state.isOf(Blocks.BEDROCK)) return;
         int crystalSlot = findHotbarItem(mc, Items.END_CRYSTAL);
         if (crystalSlot < 0) return;
-        int oldSlot = mc.player.getInventory().selectedSlot;
-        mc.player.getInventory().selectedSlot = crystalSlot;
-        mc.interactionManager.interactBlock(mc.player, Hand.MAIN_HAND, hit);
-        mc.player.swingHand(Hand.MAIN_HAND);
-        mc.player.getInventory().selectedSlot = oldSlot;
+     int oldSlot = mc.player.getInventory().getSelectedSlot();
+mc.player.getInventory().setSelectedSlot(crystalSlot);
+mc.interactionManager.interactBlock(mc.player, Hand.MAIN_HAND, hit);
+mc.player.swingHand(Hand.MAIN_HAND);
+mc.player.getInventory().setSelectedSlot(oldSlot);
     }
 
     private static int findHotbarItem(MinecraftClient mc, net.minecraft.item.Item item) {
