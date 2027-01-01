@@ -2,6 +2,9 @@ package com.conner.crystalsuite.gui;
 
 import com.conner.crystalsuite.module.Modules;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.Click;
+import net.minecraft.client.input.CharInput;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
@@ -112,8 +115,11 @@ public final class ClickGuiScreen extends Screen {
     private String shortDescription(String s) { return s.length() > 37 ? s.substring(0, 34) + "..." : s; }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        int button = click.button();
+        if (button != 0) return super.mouseClicked(click, doubled);
         int sideY = panelY + 51;
         for (String cat : CATEGORIES) {
             if (mouseX >= panelX + 5 && mouseX <= panelX + 145 && mouseY >= sideY - 5 && mouseY <= sideY + 20) {
@@ -146,20 +152,22 @@ public final class ClickGuiScreen extends Screen {
             else if (selectedModule.equals("AutoCrystal")) Modules.crystalRange = Modules.crystalRange >= 6.0 ? 3.0 : Modules.crystalRange + 0.5;
             return true;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
-    public boolean charTyped(char chr, int modifiers) {
-        if (searching && !Character.isISOControl(chr)) { search += chr; return true; }
-        return super.charTyped(chr, modifiers);
+    public boolean charTyped(CharInput input) {
+        String typed = input.asString();
+        if (searching && input.isValidChar() && !typed.isEmpty()) { search += typed; return true; }
+        return super.charTyped(input);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyInput input) {
+        int keyCode = input.key();
         if (searching && keyCode == 259 && !search.isEmpty()) { search = search.substring(0, search.length() - 1); return true; }
-        if (keyCode == 256) { if (searching) { searching = false; return true; } }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        if (keyCode == 256 && searching) { searching = false; return true; }
+        return super.keyPressed(input);
     }
 
     @Override public boolean shouldPause() { return false; }
