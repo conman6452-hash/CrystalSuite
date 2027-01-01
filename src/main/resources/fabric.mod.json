@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "crystalsuite",
+  "version": "${version}",
+  "name": "CrystalSuite",
+  "description": "A configurable PvP utility client mod with a compact dark ClickGUI.",
+  "authors": ["Conner"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.conner.crystalsuite.CrystalSuite"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
